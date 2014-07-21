@@ -112,6 +112,15 @@
 
 ### Companies
 
+**GetAsync(int id, CancellationToken cancellationToken)**
+> This method is used to retrieve all of the basic information about a company.
+
+**GetMoviesAsync(int id, string language, int page, CancellationToken cancellationToken)**
+> Get the list of movies associated with a particular company.
+
+**SearchAsync(string query, int page, CancellationToken cancellationToken)**
+> Search for companies by name.
+
 ### Genres
 
 **GetAsync(DataInfoType type, CancellationToken cancellationToken)**
@@ -121,6 +130,24 @@
 > Get the list of movies for a particular genre by id. By default, only movies with 10 or more votes are included.
 
 ### People
+
+**GetAsync(int id, bool appendAll, CancellationToken cancellationToken)**
+> Get the general person information for a specific id.
+
+**GetCreditsAsync(int id, string language, DataInfoType type, CancellationToken cancellationToken)**
+> Get the movie credits for a specific person id.
+
+**GetImagesAsync(int id, CancellationToken cancellationToken)**
+> Get the images for a specific person id.
+
+**GetIdsAsync(int id, CancellationToken cancellationToken)**
+> Get the external ids for a specific person id.
+
+**SearchAsync(string query, bool includeAdult, int page, CancellationToken cancellationToken)**
+> Search for people by name.
+
+**GetChangesAsync(DateTime? minimumDate, DateTime? maximumDate, int page, CancellationToken cancellationToken)**
+> Get a list of people ids that have been edited. The maximum number of days that can be returned in a single request is 14.
 
 ### Collections
 
@@ -135,6 +162,42 @@
 
 ### Lists
 
+**GetAsync(string id, CancellationToken cancellationToken)**
+> Get a list by id.
+
+**ContainsAsync(string id, int movieId, CancellationToken cancellationToken)**
+> Check to see if a movie ID is already added to a list.
+
+**CreateAsync(string session, string name, string description, string language, CancellationToken cancellationToken)**
+> This method lets users create a new list. A valid session id is required.
+
+**InsertAsync(string session, string id, string mediaId, CancellationToken cancellationToken)**
+> This method lets users add new movies to a list that they created. A valid session id is required.
+
+**RemoveAsync(string session, string id, string mediaId, CancellationToken cancellationToken)**
+> This method lets users delete movies from a list that they created. A valid session id is required.
+
+**ClearAsync(string session, string id, CancellationToken cancellationToken)**
+> Clear all of the items within a list. This is a irreversible action and should be treated with caution. A valid session id is required.
+
+**DeleteAsync(string session, string id, CancellationToken cancellationToken)**
+> Delete a list by id.
+
 ### Reviews
 
+**GetAsync(string id, CancellationToken cancellationToken)**
+> Get the full details of a review by id.
+
 ### Settings
+
+**GetCertificationsAsync(DataInfoType type, CancellationToken cancellationToken)**
+> Get the list of supported certifications for movie and/or tv shows.
+
+**GetConfigurationAsync(CancellationToken cancellationToken)**
+> Get the system wide configuration information. Some elements of the API require some knowledge of this configuration data. 
+
+**GetTimezonesAsync(CancellationToken cancellationToken)**
+> Get the list of supported timezones for the API methods that support them.
+
+**GetJobsAsync(CancellationToken cancellationToken)**
+> Get a list of valid jobs.
