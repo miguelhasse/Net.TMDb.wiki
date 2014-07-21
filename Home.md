@@ -1,5 +1,15 @@
 ## Movie Database .NET Client
 
+### Authentication
+
+**LoginAsync(string username, string password, CancellationToken cancellationToken)**
+> This method is used to generate a valid request token and authenticate user with a TMDb username and password.
+
+**GetSessionAsync(string token, CancellationToken cancellationToken)**
+> This method is used to generate a session id for user based authentication, or a guest session if a null token is used.
+
+***
+
 ### Movies
 
 **FindAsync(string id, string externalSource, CancellationToken cancellationToken)**
