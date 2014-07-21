@@ -1,4 +1,4 @@
-## Welcome to the The Movie Database .NET Client wiki!
+## Movie Database .NET Client
 
 ### Movies
 
